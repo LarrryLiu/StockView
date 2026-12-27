@@ -109,6 +109,11 @@ def home():
     return send_from_directory(BASE_DIR, "index.html")
 
 
+@app.get("/strategies.html")
+def strategies():
+    return send_from_directory(BASE_DIR, "strategies.html")
+
+
 @app.get("/assets/<filename>")
 def assets(filename):
     if filename not in {"app.css", "app.js"}:

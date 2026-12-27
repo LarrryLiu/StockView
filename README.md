@@ -11,11 +11,19 @@ Review daily, weekly and monthly price charts from local CSV files. Watchlists a
 
 <sub>从本地 CSV 查看日、周、月 K 线；名单由手动提供或授权私有引擎生成，图表按保存的历史截止日截取。演示行情完全虚构。</sub>
 
-## Strategy privacy
+## Public Strategy Lab · 公开策略实验室
 
-The underlying trading strategy was contributed by another person. To protect their privacy and confidential work, its specific rules and implementation cannot be disclosed publicly. The core strategy, parameters, configuration and research code are stored in [StockView-private](https://github.com/LarrryLiu/StockView-private), which requires explicitly granted access.
+[Download the offline dashboard / 下载离线对比网页](https://github.com/LarrryLiu/StockView/raw/refs/heads/main/strategies.html) · [Public model code / 公开模型代码](strategies.py) · [Methods / 研究口径](STRATEGIES.md)
 
-<sub>底层交易策略来自他人的贡献。为保护其隐私和非公开研究，具体策略规则及实现不对外开放；核心策略、参数、配置和研究代码保存在需要授权访问的私有仓库中。</sub>
+Open **strategies.html** in a browser or follow **Strategy Lab** in the local viewer. Switch between English and Chinese at the top. All 20 research variants are public. Start at V0, add overlays in order and compare net return with peak-to-trough drawdown. Switch to independent curves to isolate each variant. The snapshot includes daily portfolio returns, annual model summaries and a separate partial 2026 period.
+
+<sub>下载后用浏览器打开 strategies.html，或在本地查看器点击「公开策略对比」。右上角可切换中文和英文。20 组实验均可公开查看。默认从 V0 开始，按勾选顺序加入各组，对照累计净收益与最大回撤。切换到独立对比可查看单组曲线。网页含每日组合收益、年度模型参数摘要，2026 年单列为部分年度。</sub>
+
+## Original watchlist strategy privacy / 原始观察名单策略隐私
+
+The original watchlist generator was contributed by another person. To protect their privacy and confidential work, its specific rules and implementation cannot be disclosed publicly. The core strategy, parameters, configuration and research code are stored in [StockView-private](https://github.com/LarrryLiu/StockView-private), which requires explicitly granted access.
+
+<sub>原始观察名单生成策略来自他人的贡献。为保护其隐私和非公开研究，具体策略规则及实现不对外开放；核心策略、参数、配置和研究代码保存在需要授权访问的私有仓库中。</sub>
 
 This public repository primarily demonstrates the application framework, chart interface and generic data handling. It does not include the core strategy. When strategy computation is needed, the launcher delegates it to the private repository's local entry point; the public framework contains no replacement strategy or embedded private parameters.
 
