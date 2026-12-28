@@ -9,7 +9,7 @@
 <main>
 <div class="row lead"><div><h1 id="heading"></h1><small id="dates"></small></div><div class="controls"><select id="range" aria-label="Period / 区间"></select><button id="download">CSV ↓</button></div></div>
 <section><div class="row"><h2 id="chartTitle"></h2><div class="controls"><button id="parallel"></button><button id="reset"></button></div></div>
-<p id="hint"></p><div id="chips"></div><div id="metrics"></div>
+<p id="hint"></p><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:10px 0"><button class="fill" id="best"></button><small id="scopeText"></small></div><div id="chips"></div><div id="metrics"></div>
 <div class="row"><div id="lines"></div><label><input type="checkbox" id="history"><span id="historyText"></span></label></div>
 <div class="plot"><canvas id="chart" tabindex="0" aria-label="Net return and drawdown / 收益与回撤"></canvas><div id="tip" hidden></div></div>
 <div class="row"><h2 id="comparison"></h2><small id="compareNote"></small></div><div id="steps" class="scroller"></div></section>
@@ -32,6 +32,8 @@ function options(id,pairs,fallback){
  el.value=pairs.some(([key])=>key===old)?old:fallback
 }
 function translate(){
+ put('best','查看单策略收益第一名 · Exit','Show the top standalone return · Exit');
+ put('scopeText','按 2010–2025 完整年度的累计净收益排名。','Ranked by cumulative net return for 2010–2025.');
  document.documentElement.lang=lang?'en':'zh-CN';
  put('language','English','中文');
  put('heading','财报与模型对比','Reports & models');
@@ -43,7 +45,7 @@ function translate(){
  put('comparison',solo?'独立策略表现':'逐步加入后的表现',solo?'Individual results':'Impact of each addition');
  put('compareNote',solo?'变化相对 V0':'变化相对上一步',solo?'Changes vs V0':'Changes vs previous step');
  put('selectTitle','选择策略','Select strategies');
- put('preset','一键比较 V0、财报和高斯过程','Compare V0, financials and GP');
+ put('preset','对比 V0、F1、F6 和 Exit','Compare V0, F1, F6 and Exit');
  put('addNote','勾选后曲线立即更新。零成交组按现金计入组合。','Check a strategy to update the chart. Idle strategies contribute cash.');
  put('tableTitle','单策略回测','Standalone results');
  put('selectedText','仅看已选','Selected only');
@@ -176,7 +178,15 @@ document.onclick=e=>{
  if(el.dataset.sort!=null){const n=+el.dataset.sort;asc=n===sortKey?!asc:n===1;sortKey=n;rows()}
 };
 $('reset').onclick=()=>{selected=['V0'];solo=false;$('history').checked=false;$('selected').checked=false;sortKey=-1;render()};
-$('preset').onclick=()=>{selected=['V0','F1','F6'];solo=true;render()};
+$('best').onclick=()=>{
+ $('range').value='complete';
+ selected=['V0','F1','F6','Exit'];
+ solo=true;
+ $('selected').checked=false;
+ $('history').checked=false;
+ render()
+};
+$('preset').onclick=()=>{selected=['V0','F1','F6','Exit'];solo=true;render()};
 $('language').onclick=()=>{lang=1-lang;render()};
 $('parallel').onclick=()=>{solo=!solo;render()};
 $('download').onclick=()=>{

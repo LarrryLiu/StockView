@@ -19,7 +19,27 @@ Open **strategies.html** in a browser or follow **Strategy Lab** in the local vi
 
 <sub>下载后用浏览器打开 strategies.html，或在本地查看器点击「公开策略对比」。右上角可切换中文和英文。20 组实验均可公开查看。默认从 V0 开始，按勾选顺序加入各组，对照累计净收益与最大回撤。切换到独立对比可查看单组曲线。网页含每日组合收益、年度模型参数摘要，2026 年单列为部分年度。</sub>
 
-### Highest-return basket with V0 · 保留 V0 时累计净收益最高的组合
+### Exit led the 20 standalone strategies · 单策略累计净收益第一名
+
+**Exit** · **+15.80%** cumulative net return / 累计净收益 · **32.38%** maximum drawdown / 最大回撤
+
+Exit kept the baseline entry signals and changed the exit rule. Over 2010–2025, its cumulative net return exceeded V0 by **23.31 percentage points** and its maximum drawdown was **9.22 percentage points smaller**. The four curves below each start with the same capital. F6 had the smallest drawdown of these four at 29.15%.
+
+Exit 只调整退出规则，沿用 V0 的入场信号。2010—2025 年，Exit 比 V0 多赚 **23.31 个百分点**，最大回撤缩小 **9.22 个百分点**。图中四条曲线各自独立运行，初始本金相同。其中 F6 的最大回撤最小，为 29.15%。
+
+[Open the dashboard file / 打开网页文件](strategies.html) · Click **Show the top standalone return · Exit** to reproduce this view. 下载网页后点 **查看单策略收益第一名 · Exit** 即可复现下图。
+
+![StockView | Exit strategy vs V0, F1 and F6, 2010–2025 | 单策略净收益与回撤](strategy-exit-en.jpg)
+
+<details>
+<summary>查看中文网页截图 / View the Chinese screenshot</summary>
+
+![Exit 仅调整退出规则，独立对比 V0、F1、F6 的收益与回撤](strategy-exit-zh.jpg)
+
+</details>
+
+<details>
+<summary>Equal-weight basket with V0 · 查看固定 V0 的等权组合对照</summary>
 
 **V0 + Exit + F6**　·　**+5.77%** cumulative net return / 累计净收益　·　**31.24%** maximum drawdown / 最大回撤
 
@@ -29,16 +49,14 @@ Start with V0, add **Exit** (exit rule only), then **F6** (quarterly earnings sc
 
 ![StockView · V0, Exit and F6 daily net returns and drawdowns from 2010 to 2025 / 组合累计净收益与回撤](strategy-basket-en.jpg)
 
-<details>
-<summary>查看中文网页截图 / View the Chinese screenshot</summary>
-
-![StockView 中文网页截图 · V0、Exit、F6 逐步加入后的净收益与回撤](strategy-basket-zh.jpg)
-
-</details>
+![V0 + Exit + F6 · 等权组合 / Equal-weight basket](strategy-basket-zh.jpg)
 
 **Scope / 比较口径** · Highest cumulative net return among 524,288 baskets with V0 required and 19 optional strategies, using daily equal weights over 2010–2025. Each strategy includes its own trading costs. Extra rebalancing costs are excluded. Selection used the same historical sample as evaluation. Partial 2026 results are excluded from this ranking.
 
 固定 V0，其余 19 个策略自由勾选，按 2010—2025 完整年度、每日等权的累计净收益比较全部 524,288 种组合。计入各策略自身交易费用，未计额外再平衡成本。该组合由同一段历史数据事后选出，2026 年部分数据未参与排名。
+
+</details>
+
 
 ## Original watchlist strategy privacy / 原始观察名单策略隐私
 
